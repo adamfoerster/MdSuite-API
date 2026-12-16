@@ -2,10 +2,11 @@
 name = "mdsuite-api"
 version = "0.1.0"
 description = "Read and write the Markdown vaults of the MdSuite apps (MdBible, MdCalendar, MdHabits, MdMoney, MdPrayer)"
-requires-python = ">=3.10"
+requires-python = ">=3.8"
 dependencies = []
 
 [project.scripts]
+mdsuite = "mdsuite_api.__main__:main"
 mdsuite-api = "mdsuite_api.__main__:main"
 
 [build-system]

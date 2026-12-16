@@ -330,7 +330,7 @@ class MoneyStore:
                 d.set_raw(m, num(amounts[m]))
                 d.set_raw(f"{m}-paid", "false")
         write_atomic(path, d.render())
-        return self._decode(account, path) | {"path": path.name}
+        return {**self._decode(account, path), "path": path.name}
 
     def _plain_path(self, account: str, path: str) -> Path:
         p = inside(self._account_dir(account), self._account_dir(account) / path)
@@ -358,7 +358,7 @@ class MoneyStore:
                 raise BadRequest("month has no amount")
             d.set_raw(pkey, "true" if paid else "false")
         write_atomic(p, d.render())
-        return self._decode(account, p) | {"path": path}
+        return {**self._decode(account, p), "path": path}
 
     def delete_note(self, account: str, path: str) -> None:
         self._plain_path(account, path).unlink()
@@ -407,7 +407,7 @@ class MoneyStore:
             rows = []
         rows.append(row)
         self._write_rows(path, d, rows)
-        return self._decode(account, path) | {"path": path.name}
+        return {**self._decode(account, path), "path": path.name}
 
     def delete_purchase(self, account: str, path: str, index: int) -> dict:
         p = self._plain_path(account, path)
@@ -417,7 +417,7 @@ class MoneyStore:
             raise NotFound("row")
         rows.pop(index)
         self._write_rows(p, d, rows)
-        return self._decode(account, p) | {"path": path}
+        return {**self._decode(account, p), "path": path}
 
     # ------------------------------------------------------------------ statement lines
     def file_lines(self, account: str, lines: list, default_group: str = "Geral", dry_run: bool = False) -> dict:

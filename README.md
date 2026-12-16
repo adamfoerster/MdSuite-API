@@ -2,22 +2,26 @@
 
 Uma API em Python que entende e manipula as pastas de Markdown dos apps da MdSuite
 (**MdBible, MdCalendar, MdHabits, MdMoney, MdPrayer**) **no mesmo formato que os apps**: o que a API
-escreve, o app lê; o que o app escreve, a API lê. Zero dependências (só biblioteca padrão, Python ≥ 3.10).
+escreve, o app lê; o que o app escreve, a API lê. Zero dependências (só biblioteca padrão, Python ≥ 3.8).
 
-## Por que sem framework?
+## Instalação (comando `mdsuite`)
 
-Avaliei FastAPI/Flask. A vantagem deles (validação com pydantic, OpenAPI automático, async) não paga o
-custo aqui: o "banco" são arquivos locais, o tráfego é de um usuário só, e o trabalho difícil é
-*fidelidade de formato* (preservar chaves desconhecidas, nomes de arquivo, JSON-literals do MdHabits…),
-que nenhum framework resolve. Python puro mantém a instalação trivial (copiar a pasta), sem
-dependências para atualizar, e a lógica fica numa biblioteca importável (`mdsuite_api.*Store`) com uma
-camada HTTP fina por cima (`server.py`, ~100 rotas via `GET /api`). Se um dia houver múltiplos
-usuários/auth real, trocar `server.py` por FastAPI é direto: os *stores* não dependem do HTTP.
+```powershell
+.\install.ps1          # Windows (usa pipx se existir, senão pip --user e ajusta o PATH)
+./install.sh           # Linux/macOS
+```
+
+Depois, em qualquer terminal: `mdsuite` (equivale a `mdsuite serve`) aceita os mesmos argumentos
+(`--port 9000`, `--token …`, `--bible PASTA`, …). Na **primeira execução** ele pergunta a pasta de cada
+app e grava em `%APPDATA%\mdsuite\config.json` (`~/.config/mdsuite/config.json` fora do Windows;
+sobrescreva com `MDSUITE_CONFIG`). Argumentos e variáveis de ambiente têm precedência sobre o arquivo.
+`mdsuite config` reconfigura as pastas; `mdsuite config --show` mostra o que está salvo.
+Desinstalar: `.\install.ps1 -Uninstall` / `./install.sh --uninstall`.
 
 ## Uso
 
 ```powershell
-python -m mdsuite_api serve `
+mdsuite serve `
   --bible    C:\Vault\MdBible `
   --calendar C:\Vault\MdCalendar `
   --habits   C:\Vault\MdHabits `
